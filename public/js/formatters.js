@@ -19,14 +19,18 @@ export function formatUsd(amount) {
   return `US${formatted}`;
 }
 
+function roundTwo(value) {
+  return Math.round(Number((Number(value) * 100).toFixed(6))) / 100;
+}
+
 export function convertCopToUsd(amountCop, rate) {
   const safeRate = Number(rate) > 0 ? Number(rate) : 4000;
-  return Math.round((Number(amountCop || 0) / safeRate) * 100) / 100;
+  return roundTwo(Number(amountCop || 0) / safeRate);
 }
 
 export function convertUsdToCop(amountUsd, rate) {
   const safeRate = Number(rate) > 0 ? Number(rate) : 4000;
-  return Math.round(Number(amountUsd || 0) * safeRate * 100) / 100;
+  return roundTwo(Number(amountUsd || 0) * safeRate);
 }
 
 /**
