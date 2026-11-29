@@ -109,12 +109,21 @@ describe('API REST Gestor de Gastos COP/USD', () => {
     });
     assert.equal(badPassRes.status, 401);
 
-    // Intento de SQL Injection clásico en login
-    const sqliRes = await request(app).post('/api/auth/login').send({
+    // Intento de SQL Injection clásico sin formato válido de correo -> 400 Bad Request
+    const sqliBadFormatRes = await request(app).post('/api/auth/login').send({
       email: "' OR 1=1 --@test.com",
       password: "' OR '1'='1",
     });
-    assert.equal(sqliRes.status, 401);
+    assert.equal(sqliBadFormatRes.status, 400);
+    assert.equal(sqliBadFormatRes.body.token, undefined);
+
+    // Intento de SQL Injection que sí pasa formato de correo -> llega a SQL parametrizado y responde 401
+    const sqliQueryRes = await request(app).post('/api/auth/login').send({
+      email: "admin'/**/OR/**/1=1--@test.com",
+      password: "' OR '1'='1",
+    });
+    assert.equal(sqliQueryRes.status, 401);
+    assert.equal(sqliQueryRes.body.token, undefined);
   });
 
   it('CRUD de categorías + validación de pertenencia y 409 si está en uso', async () => {
