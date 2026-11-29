@@ -37,7 +37,7 @@ jobs:
       - name: Ejecutar pruebas automatizadas
         env:
           NODE_ENV: test
-          DB_PATH: :memory:
+          DB_PATH: ":memory:"
           JWT_SECRET: ci_github_actions_test_secret
-          FALLBACK_USD_TO_COP: 4000
+          FALLBACK_USD_TO_COP: "4000"
         run: npm test
