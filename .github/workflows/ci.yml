@@ -1,0 +1,43 @@
+name: CI - Gestor de Gastos COP/USD
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  test-and-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar sintaxis JavaScript
+        run: |
+          node --check app.js server.js
+          for f in config/*.js middlewares/*.js models/*.js controllers/*.js routes/*.js scripts/*.js public/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: Ejecutar pruebas automatizadas
+        env:
+          NODE_ENV: test
+          DB_PATH: :memory:
+          JWT_SECRET: ci_github_actions_test_secret
+          FALLBACK_USD_TO_COP: 4000
+        run: npm test

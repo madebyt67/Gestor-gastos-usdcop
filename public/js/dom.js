@@ -380,7 +380,6 @@ export function renderTransactionsTable(transactions, displayCurrency, activeRat
       amountChildren.push(
         createEl('div', {
           className: 'text-muted',
-          style: undefined,
           text: `Orig: ${formatUsd(tx.amount)} · Tasa ${formatCop(tx.exchange_rate)}`,
         })
       );
