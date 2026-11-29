@@ -1,0 +1,18 @@
+/**
+ * Registra método HTTP, URL, código de estado y duración en milisegundos.
+ */
+function loggerMiddleware(req, res, next) {
+  const startNs = process.hrtime.bigint();
+
+  res.on('finish', () => {
+    const durationMs = Number(process.hrtime.bigint() - startNs) / 1e6;
+    const timestamp = new Date().toISOString();
+    console.log(
+      `[${timestamp}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${durationMs.toFixed(1)} ms)`
+    );
+  });
+
+  next();
+}
+
+module.exports = loggerMiddleware;
