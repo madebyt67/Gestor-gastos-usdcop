@@ -4,7 +4,7 @@ const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hora
 let cachedRate = null;
 
 function roundTwo(value) {
-  return Math.round(Number(value) * 100) / 100;
+  return Math.round(Number((Number(value) * 100).toFixed(6))) / 100;
 }
 
 class ExchangeRateModel {
